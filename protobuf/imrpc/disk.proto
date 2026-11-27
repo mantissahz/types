@@ -67,6 +67,9 @@ message DiskCreateRequest{
     string disk_path = 4;
     int64 block_size = 5;
     string disk_driver = 6;
+    // Local data engine: thick or thin. A thin disk carries the thin pool
+    // its replicas allocate from, created with the disk.
+    string provisioning_mode = 7;
 }
 
 message DiskGetRequest {
