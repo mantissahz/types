@@ -2426,10 +2426,8 @@ type EngineCreateRequest struct {
 	UblkNumberOfQueue int32             `protobuf:"varint,12,opt,name=ublk_number_of_queue,json=ublkNumberOfQueue,proto3" json:"ublk_number_of_queue,omitempty"`
 	SnapshotMaxCount  int32             `protobuf:"varint,13,opt,name=snapshot_max_count,json=snapshotMaxCount,proto3" json:"snapshot_max_count,omitempty"`
 	// data_layout_type selects the engine's upstream-RPC dispatch:
-	//
-	//	REPLICATED -> ReplicaGet/ReplicaExpand/ReplicaSnapshot* per upstream
-	//	SHARDED    -> ShardGroupGet on the single upstream endpoint
-	//
+	//   REPLICATED -> ReplicaGet/ReplicaExpand/ReplicaSnapshot* per upstream
+	//   SHARDED    -> ShardGroupGet on the single upstream endpoint
 	// Engine create itself remains layout-blind - both topologies build raid1
 	// over replica_address_map (N entries for RAID1, 1 entry for EC pointing
 	// at the ShardGroup endpoint).
@@ -4319,11 +4317,10 @@ type EngineFrontendSwitchOverRequest struct {
 	TargetAddress string `protobuf:"bytes,3,opt,name=target_address,json=targetAddress,proto3" json:"target_address,omitempty"`
 	// switchover_phase controls which phase of the three-phase ANA transition
 	// to execute. Valid values:
-	//
-	//	"preparing"  — connect new multipath path, set new target ANA to non-optimized
-	//	"switching"  — set old target ANA to inaccessible
-	//	"promoting"  — set new target ANA to optimized, reload initiator state
-	//	""           — (legacy) execute all phases atomically
+	//   "preparing"  — connect new multipath path, set new target ANA to non-optimized
+	//   "switching"  — set old target ANA to inaccessible
+	//   "promoting"  — set new target ANA to optimized, reload initiator state
+	//   ""           — (legacy) execute all phases atomically
 	SwitchoverPhase string `protobuf:"bytes,4,opt,name=switchover_phase,json=switchoverPhase,proto3" json:"switchover_phase,omitempty"`
 }
 
