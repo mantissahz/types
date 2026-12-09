@@ -120,6 +120,11 @@ class SyncAgentServiceStub(object):
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
                 response_deserializer=ptypes_dot_syncagent__pb2.SnapshotHashLockStateResponse.FromString,
                 )
+        self.SnapshotRemoveLocal = channel.unary_unary(
+                '/ptypes.SyncAgentService/SnapshotRemoveLocal',
+                request_serializer=ptypes_dot_syncagent__pb2.SnapshotRemoveLocalRequest.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                )
 
 
 class SyncAgentServiceServicer(object):
@@ -251,6 +256,12 @@ class SyncAgentServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SnapshotRemoveLocal(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_SyncAgentServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -358,6 +369,11 @@ def add_SyncAgentServiceServicer_to_server(servicer, server):
                     servicer.SnapshotHashLockState,
                     request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                     response_serializer=ptypes_dot_syncagent__pb2.SnapshotHashLockStateResponse.SerializeToString,
+            ),
+            'SnapshotRemoveLocal': grpc.unary_unary_rpc_method_handler(
+                    servicer.SnapshotRemoveLocal,
+                    request_deserializer=ptypes_dot_syncagent__pb2.SnapshotRemoveLocalRequest.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -723,5 +739,22 @@ class SyncAgentService(object):
         return grpc.experimental.unary_unary(request, target, '/ptypes.SyncAgentService/SnapshotHashLockState',
             google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             ptypes_dot_syncagent__pb2.SnapshotHashLockStateResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def SnapshotRemoveLocal(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/ptypes.SyncAgentService/SnapshotRemoveLocal',
+            ptypes_dot_syncagent__pb2.SnapshotRemoveLocalRequest.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
