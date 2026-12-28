@@ -103,6 +103,7 @@ message DiskReplicaInstanceListRequest {
 
     string disk_name = 2;
     string disk_driver = 3;
+    string disk_uuid = 4;
 }
 
 message DiskReplicaInstanceListResponse {
